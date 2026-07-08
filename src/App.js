@@ -1,33 +1,24 @@
-import React, { Component } from "react"; 
+import React, { useState } from "react"; 
  
-class App extends Component { 
+function App() { 
  
-  constructor() { 
-    super(); 
+  const [count, setCount] = useState(0); 
  
-    this.state = { 
-      count: 0 
-    }; 
-  } 
- 
-  increment = () => { 
-    this.setState({ 
-      count: this.state.count + 1 
-    }); 
+  const increment = () => { 
+    setCount(count + 1); 
   }; 
  
-  render() { 
-    return ( 
-      <div> 
-        <h1>Class Counter</h1> 
+  return ( 
+    <div> 
+      <h1>Functional Counter</h1> 
  
-        <h2>{this.state.count}</h2>
-        <button onClick={this.increment}> 
-          Increment 
-        </button> 
-      </div> 
-    ); 
-  } 
+      <h2>{count}</h2> 
+ 
+      <button onClick={increment}> 
+        Increment 
+      </button> 
+    </div> 
+  ); 
 } 
  
 export default App; 
